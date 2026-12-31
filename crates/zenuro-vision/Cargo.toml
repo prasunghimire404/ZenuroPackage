@@ -1,0 +1,22 @@
+[package]
+name = "zenuro-vision"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+edition.workspace = true
+
+
+[lib]
+name = "zenuro_vision"
+[dependencies]
+zenuro-core = { package = "zenuro-core", path = "../zenuro-core", version = "1.0.0" }
+zenuro-tensor = { package = "zenuro-tensor", path = "../zenuro-tensor", version = "1.0.0" }
+zenuro-autograd = { package = "zenuro-autograd", path = "../zenuro-autograd", version = "1.0.0" }
+zenuro-nn = { package = "zenuro-nn", path = "../zenuro-nn", version = "1.0.0" }
+zenuro-data = { package = "zenuro-data", path = "../zenuro-data", version = "1.0.0" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "pnm"] }
+
+[dev-dependencies]
+zenuro-loss = { package = "zenuro-loss", path = "../zenuro-loss", version = "1.0.0" }
+zenuro-optim = { package = "zenuro-optim", path = "../zenuro-optim", version = "1.0.0" }

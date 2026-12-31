@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+exclude = ["apps", "examples"]
+members = [
+    "crates/zenuro",
+    "crates/zenuro-autograd",
+    "crates/zenuro-classic",
+    "crates/zenuro-core",
+    "crates/zenuro-data",
+    "crates/zenuro-dist",
+    "crates/zenuro-gpu",
+    "crates/zenuro-infer",
+    "crates/zenuro-io",
+    "crates/zenuro-loss",
+    "crates/zenuro-math",
+    "crates/zenuro-metrics",
+    "crates/zenuro-monitor",
+    "crates/zenuro-nlp",
+    "crates/zenuro-nn",
+    "crates/zenuro-optim",
+    "crates/zenuro-plot",
+    "crates/zenuro-preprocess",
+    "crates/zenuro-quant",
+    "crates/zenuro-registry",
+    "crates/zenuro-serve",
+    "crates/zenuro-stats",
+    "crates/zenuro-tensor",
+    "crates/zenuro-tokenizer",
+    "crates/zenuro-track",
+    "crates/zenuro-train",
+    "crates/zenuro-transformer",
+    "crates/zenuro-vision",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.98.1"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/prasunghimire404/Zenuro"
+description = "Zenuro: a modular, Rust-first machine learning framework."
+
+[workspace.dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[profile.dev]
+debug = "line-tables-only"

@@ -1,0 +1,15 @@
+[package]
+name = "zenuro-loss"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+edition.workspace = true
+
+
+[lib]
+name = "zenuro_loss"
+[dependencies]
+zenuro-core = { package = "zenuro-core", path = "../zenuro-core", version = "1.0.0" }
+zenuro-tensor = { package = "zenuro-tensor", path = "../zenuro-tensor", version = "1.0.0" }
+zenuro-autograd = { package = "zenuro-autograd", path = "../zenuro-autograd", version = "1.0.0" }

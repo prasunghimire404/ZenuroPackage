@@ -1,0 +1,62 @@
+[package]
+name = "zenuro"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+edition.workspace = true
+
+
+[lib]
+name = "zenuro"
+[features]
+default = ["full"]
+data = ["dep:zenuro-data", "dep:zenuro-preprocess", "dep:zenuro-stats"]
+nn = ["dep:zenuro-autograd", "dep:zenuro-loss", "dep:zenuro-optim", "dep:zenuro-nn", "dep:zenuro-train"]
+classic = ["data", "dep:zenuro-metrics", "dep:zenuro-classic"]
+transformer = ["nn", "dep:zenuro-tokenizer", "dep:zenuro-transformer"]
+gpu = ["dep:zenuro-gpu"]
+io = ["nn", "dep:zenuro-io", "dep:zenuro-infer"]
+prod = ["io", "dep:zenuro-track", "dep:zenuro-registry", "dep:zenuro-monitor", "dep:zenuro-serve"]
+extras = ["nn", "data", "transformer", "dep:zenuro-quant", "dep:zenuro-dist", "dep:zenuro-vision", "dep:zenuro-nlp", "dep:zenuro-plot"]
+full = ["data", "nn", "classic", "transformer", "gpu", "io", "prod", "extras"]
+
+[dependencies]
+zenuro-core = { package = "zenuro-core", path = "../zenuro-core", version = "1.0.0" }
+zenuro-math = { package = "zenuro-math", path = "../zenuro-math", version = "1.0.0" }
+zenuro-tensor = { package = "zenuro-tensor", path = "../zenuro-tensor", version = "1.0.0" }
+zenuro-autograd = { package = "zenuro-autograd", path = "../zenuro-autograd", version = "1.0.0", optional = true }
+zenuro-loss = { package = "zenuro-loss", path = "../zenuro-loss", version = "1.0.0", optional = true }
+zenuro-optim = { package = "zenuro-optim", path = "../zenuro-optim", version = "1.0.0", optional = true }
+zenuro-nn = { package = "zenuro-nn", path = "../zenuro-nn", version = "1.0.0", optional = true }
+zenuro-train = { package = "zenuro-train", path = "../zenuro-train", version = "1.0.0", optional = true }
+zenuro-metrics = { package = "zenuro-metrics", path = "../zenuro-metrics", version = "1.0.0", optional = true }
+zenuro-data = { package = "zenuro-data", path = "../zenuro-data", version = "1.0.0", optional = true }
+zenuro-preprocess = { package = "zenuro-preprocess", path = "../zenuro-preprocess", version = "1.0.0", optional = true }
+zenuro-stats = { package = "zenuro-stats", path = "../zenuro-stats", version = "1.0.0", optional = true }
+zenuro-classic = { package = "zenuro-classic", path = "../zenuro-classic", version = "1.0.0", optional = true }
+zenuro-gpu = { package = "zenuro-gpu", path = "../zenuro-gpu", version = "1.0.0", optional = true }
+zenuro-tokenizer = { package = "zenuro-tokenizer", path = "../zenuro-tokenizer", version = "1.0.0", optional = true }
+zenuro-transformer = { package = "zenuro-transformer", path = "../zenuro-transformer", version = "1.0.0", optional = true }
+zenuro-io = { package = "zenuro-io", path = "../zenuro-io", version = "1.0.0", optional = true }
+zenuro-infer = { package = "zenuro-infer", path = "../zenuro-infer", version = "1.0.0", optional = true }
+zenuro-track = { package = "zenuro-track", path = "../zenuro-track", version = "1.0.0", optional = true }
+zenuro-registry = { package = "zenuro-registry", path = "../zenuro-registry", version = "1.0.0", optional = true }
+zenuro-monitor = { package = "zenuro-monitor", path = "../zenuro-monitor", version = "1.0.0", optional = true }
+zenuro-serve = { package = "zenuro-serve", path = "../zenuro-serve", version = "1.0.0", optional = true }
+zenuro-quant = { package = "zenuro-quant", path = "../zenuro-quant", version = "1.0.0", optional = true }
+zenuro-dist = { package = "zenuro-dist", path = "../zenuro-dist", version = "1.0.0", optional = true }
+zenuro-vision = { package = "zenuro-vision", path = "../zenuro-vision", version = "1.0.0", optional = true }
+zenuro-nlp = { package = "zenuro-nlp", path = "../zenuro-nlp", version = "1.0.0", optional = true }
+zenuro-plot = { package = "zenuro-plot", path = "../zenuro-plot", version = "1.0.0", optional = true }
+
+[dev-dependencies]
+axum = "0.8"
+rand = "0.8"
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[test]]
+name = "e2e_workflow"
+required-features = ["full"]

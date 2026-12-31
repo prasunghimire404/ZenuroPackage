@@ -1,0 +1,27 @@
+[package]
+name = "zenuro-infer"
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+edition.workspace = true
+
+
+[lib]
+name = "zenuro_infer"
+[dependencies]
+zenuro-core = { package = "zenuro-core", path = "../zenuro-core", version = "1.0.0" }
+zenuro-tensor = { package = "zenuro-tensor", path = "../zenuro-tensor", version = "1.0.0" }
+zenuro-autograd = { package = "zenuro-autograd", path = "../zenuro-autograd", version = "1.0.0" }
+zenuro-nn = { package = "zenuro-nn", path = "../zenuro-nn", version = "1.0.0" }
+zenuro-io = { package = "zenuro-io", path = "../zenuro-io", version = "1.0.0" }
+serde = { workspace = true }
+serde_json = "1.0"
+thiserror = { workspace = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "infer_bench"
+harness = false

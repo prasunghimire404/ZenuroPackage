@@ -1,0 +1,28 @@
+# Optional local applications and end-to-end demos are kept outside the crate repository.
+/apps/
+/examples/
+
+# Cargo build output
+target/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Outputs written by examples and CLI workflows
+/checkpoints/
+/runs/
+/registry/
+/demo-registry/
+/demo-checkpoint.bin
+/loss.svg
+*.rs.bk
+
+# Example virtual environments, caches, and generated result files
+**/.venv/
+**/__pycache__/
+examples/*/outputs/
