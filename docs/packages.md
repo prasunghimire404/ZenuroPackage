@@ -1,42 +1,94 @@
-# Zenuro package guide
+# Zenuro packages
 
-Zenuro is a Cargo workspace of focused crates. Use the umbrella package `zenuro` for a convenient prelude, or depend on individual crates to choose the APIs and dependency graph your application needs. Each package page describes its purpose, main public APIs, and important constructor or operation parameters. Runnable examples are in each crate's `examples/` directory.
+Zenuro is a modular Rust machine learning framework. Start with the umbrella crate for the full prelude, or add a focused crate for a smaller dependency set.
 
-Run a package example from the repository root with:
+## Install
+
+Add the umbrella package from crates.io:
 
 ```sh
-cargo run -p <package-name> --example <example-name>
+cargo add zenuro
 ```
 
-## Package guide
+Add a focused package instead:
 
-| Package | Use case | Details and parameters |
+```sh
+cargo add zenuro-tensor
+```
+
+To browse or build the workspace source, clone the package repository:
+
+```sh
+git clone https://github.com/prasunghimire404/ZenuroPackage.git
+cd ZenuroPackage
+```
+
+## Packages
+
+### Umbrella
+
+| Crate | Purpose | Guide |
 | --- | --- | --- |
-| [`zenuro`](packages/umbrella.md) | One-import access to the framework; use Cargo features to select breadth. | [Umbrella API and feature flags](packages/umbrella.md) |
-| [`zenuro-core`](packages/core.md) | Shared errors, devices, dtypes, run configuration, and numeric tolerances. | [`RunConfig`, `Device`, `DType`, `Tolerance`](packages/core.md) |
-| [`zenuro-math`](packages/math.md) | Vectors, matrices, and low-level linear algebra. | Dimensions, solver, and tolerance examples (packages/math.md). |
-| [`zenuro-tensor`](packages/tensor.md) | N-dimensional tensors, operations, reductions, slicing, and device placement. | Shapes, axes, slicing, and devices (packages/tensor.md). |
-| [`zenuro-gpu`](packages/gpu.md) | CPU reference and `wgpu` compute backends and GPU buffers. | Backend operations and dimensions (packages/gpu.md). |
-| [`zenuro-autograd`](packages/autograd.md) | Reverse-mode differentiation and trainable variables. | Gradient tracking, backward passes, and `no_grad` (packages/autograd.md). |
-| [`zenuro-loss`](packages/loss.md) | Differentiable regression and classification losses. | Prediction/target shapes, class indices, and Huber `delta` (packages/loss.md). |
-| [`zenuro-nn`](packages/nn.md) | Layers, activations, modules, and sequential models. | Feature widths, initialization seeds, and module behavior (packages/nn.md). |
-| [`zenuro-optim`](packages/optim.md) | SGD/Adam-family optimizers, clipping, and learning-rate schedules. | Learning rates, betas, weight decay, and clipping thresholds (packages/optim.md). |
-| [`zenuro-train`](packages/train.md) | Mini-batch training loops, validation, prediction, and early stopping. | Epochs, batch size, loss, seed, and stopping controls (packages/train.md). |
-| [`zenuro-data`](packages/data.md) | Safe multi-format readers, dataframes, datasets, loaders, and splits. | Reader limits, columns, batch size, and split ratios (packages/data.md). |
-| [`zenuro-preprocess`](packages/preprocess.md) | Imputation, scaling, encoding, and serializable pipelines. | Imputation strategy, feature range, and pipeline steps (packages/preprocess.md). |
-| [`zenuro-stats`](packages/stats.md) | Descriptive statistics, distributions, correlation, and hypothesis tests. | Sample counts, distribution parameters, and test inputs (packages/stats.md). |
-| [`zenuro-metrics`](packages/metrics.md) | Classification and regression evaluation. | Class labels, positive class, class count, and score arrays (packages/metrics.md). |
-| [`zenuro-classic`](packages/classic.md) | Linear/logistic regression, KNN, trees, forests, Naive Bayes, KMeans, and CV. | Neighbors, tree depth, regularization, iterations, and seeds (packages/classic.md). |
-| [`zenuro-tokenizer`](packages/tokenizer.md) | Character, byte, and BPE tokenization. | Corpus, vocabulary, special tokens, and encode/decode behavior (packages/tokenizer.md). |
-| [`zenuro-transformer`](packages/transformer.md) | Transformer blocks, language models, KV cache, and sampling. | Vocabulary, width, heads, layers, context, dropout, and seed (packages/transformer.md). |
-| [`zenuro-nlp`](packages/nlp.md) | Padded text batches and language-model generation. | Pad ID, sequence length, token budget, sampling strategy, and seed (packages/nlp.md). |
-| [`zenuro-vision`](packages/vision.md) | Image loading, convolutions, pooling, normalization, and flattening. | Channels, kernel size, stride, padding, and resize (packages/vision.md). |
-| [`zenuro-io`](packages/io.md) | Validated model checkpoints and bundles. | Metadata, architecture, seed, device, and bundle path (packages/io.md). |
-| [`zenuro-infer`](packages/infer.md) | No-grad prediction and supported ONNX execution. | Model, checkpoint, input tensor, and batch size (packages/infer.md). |
-| [`zenuro-quant`](packages/quant.md) | Int8/int4 quantization and quantized linear layers. | Tensor, channel axis, and quantization error metrics (packages/quant.md). |
-| [`zenuro-dist`](packages/dist.md) | Single-process multi-worker training and weighted gradient averaging. | Worker gradients, weights, replicas, and worker devices (packages/dist.md). |
-| [`zenuro-track`](packages/track.md) | Local experiment records, metrics, and artifacts. | Run name, seed, config, metric step, and artifact filename (packages/track.md). |
-| [`zenuro-registry`](packages/registry.md) | Versioned model records, integrity checks, lineage, and promotion. | Model name, checkpoint path, lineage, metadata, and stage (packages/registry.md). |
-| [`zenuro-monitor`](packages/monitor.md) | Request metrics, Prometheus exposition, and feature-drift checks. | Latency, error flag, baseline samples, and drift threshold (packages/monitor.md). |
-| [`zenuro-serve`](packages/serve.md) | Axum/Tokio prediction server with batching, auth, metrics, and shutdown. | Address, batch limits, timeout, body size, and API key (packages/serve.md). |
-| [`zenuro-plot`](packages/plot.md) | SVG loss, metric, bar, ROC, and confusion-matrix charts. | Output path, title, dimensions, labels, and series data (packages/plot.md). |
+| [`zenuro`](https://crates.io/crates/zenuro) | Umbrella crate and prelude for common ML workflows. | [API guide](packages/umbrella.md) |
+
+### Core and compute
+
+| Crate | Purpose | Guide |
+| --- | --- | --- |
+| [`zenuro-core`](https://crates.io/crates/zenuro-core) | Shared errors, devices, dtypes, run configuration, and numeric tolerances. | [API guide](packages/core.md) |
+| [`zenuro-math`](https://crates.io/crates/zenuro-math) | Vector, matrix, and linear algebra primitives. | [API guide](packages/math.md) |
+| [`zenuro-tensor`](https://crates.io/crates/zenuro-tensor) | N-dimensional tensors, operations, reductions, slicing, and device placement. | [API guide](packages/tensor.md) |
+| [`zenuro-gpu`](https://crates.io/crates/zenuro-gpu) | CPU reference and `wgpu` compute backends. | [API guide](packages/gpu.md) |
+| [`zenuro-autograd`](https://crates.io/crates/zenuro-autograd) | Reverse-mode differentiation and trainable variables. | [API guide](packages/autograd.md) |
+
+### Models and training
+
+| Crate | Purpose | Guide |
+| --- | --- | --- |
+| [`zenuro-nn`](https://crates.io/crates/zenuro-nn) | Neural network layers, activations, and sequential models. | [API guide](packages/nn.md) |
+| [`zenuro-loss`](https://crates.io/crates/zenuro-loss) | Differentiable regression and classification losses. | [API guide](packages/loss.md) |
+| [`zenuro-optim`](https://crates.io/crates/zenuro-optim) | SGD and Adam optimizers, clipping, and learning-rate schedules. | [API guide](packages/optim.md) |
+| [`zenuro-train`](https://crates.io/crates/zenuro-train) | Mini-batch training, validation, prediction, and early stopping. | [API guide](packages/train.md) |
+| [`zenuro-classic`](https://crates.io/crates/zenuro-classic) | Regression, KNN, trees, forests, Naive Bayes, KMeans, and cross-validation. | [API guide](packages/classic.md) |
+| [`zenuro-transformer`](https://crates.io/crates/zenuro-transformer) | Transformer blocks, language models, KV cache, and sampling. | [API guide](packages/transformer.md) |
+| [`zenuro-vision`](https://crates.io/crates/zenuro-vision) | Image loading, convolutions, pooling, normalization, and flattening. | [API guide](packages/vision.md) |
+
+### Data and language
+
+| Crate | Purpose | Guide |
+| --- | --- | --- |
+| [`zenuro-data`](https://crates.io/crates/zenuro-data) | Data readers, dataframes, datasets, loaders, and splits. | [API guide](packages/data.md) |
+| [`zenuro-preprocess`](https://crates.io/crates/zenuro-preprocess) | Imputation, scaling, encoding, and serializable pipelines. | [API guide](packages/preprocess.md) |
+| [`zenuro-stats`](https://crates.io/crates/zenuro-stats) | Descriptive statistics, distributions, correlation, and hypothesis tests. | [API guide](packages/stats.md) |
+| [`zenuro-tokenizer`](https://crates.io/crates/zenuro-tokenizer) | Character, byte, and BPE tokenization. | [API guide](packages/tokenizer.md) |
+| [`zenuro-nlp`](https://crates.io/crates/zenuro-nlp) | Padded text batches and language-model generation. | [API guide](packages/nlp.md) |
+
+### Inference and lifecycle
+
+| Crate | Purpose | Guide |
+| --- | --- | --- |
+| [`zenuro-io`](https://crates.io/crates/zenuro-io) | Validated model checkpoints and bundles. | [API guide](packages/io.md) |
+| [`zenuro-infer`](https://crates.io/crates/zenuro-infer) | No-gradient prediction and supported ONNX execution. | [API guide](packages/infer.md) |
+| [`zenuro-quant`](https://crates.io/crates/zenuro-quant) | Int8/int4 quantization and quantized linear layers. | [API guide](packages/quant.md) |
+| [`zenuro-dist`](https://crates.io/crates/zenuro-dist) | Multi-worker training and weighted gradient averaging. | [API guide](packages/dist.md) |
+| [`zenuro-track`](https://crates.io/crates/zenuro-track) | Experiment records, metrics, and artifacts. | [API guide](packages/track.md) |
+| [`zenuro-registry`](https://crates.io/crates/zenuro-registry) | Versioned model records, integrity checks, lineage, and promotion. | [API guide](packages/registry.md) |
+| [`zenuro-monitor`](https://crates.io/crates/zenuro-monitor) | Request metrics, Prometheus exposition, and feature-drift checks. | [API guide](packages/monitor.md) |
+| [`zenuro-serve`](https://crates.io/crates/zenuro-serve) | Axum/Tokio prediction server with batching, auth, metrics, and shutdown. | [API guide](packages/serve.md) |
+
+### Utilities
+
+| Crate | Purpose | Guide |
+| --- | --- | --- |
+| [`zenuro-metrics`](https://crates.io/crates/zenuro-metrics) | Classification and regression evaluation metrics. | [API guide](packages/metrics.md) |
+| [`zenuro-plot`](https://crates.io/crates/zenuro-plot) | SVG loss, metric, bar, ROC, and confusion-matrix charts. | [API guide](packages/plot.md) |
+
+## Run an example
+
+Run examples from the cloned workspace root:
+
+```sh
+cargo run -p zenuro --example xor
+```
+
+See the [workspace README](../README.md) for a complete quick start.
