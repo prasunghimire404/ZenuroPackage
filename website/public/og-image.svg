@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10111f"/><stop offset="1" stop-color="#191a32"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#9296ff" stop-opacity=".28"/><stop offset="1" stop-color="#9296ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="line" x1="0" x2="1"><stop stop-color="#9296ff" stop-opacity="0"/><stop offset=".5" stop-color="#9296ff" stop-opacity=".8"/><stop offset="1" stop-color="#9296ff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1010" cy="80" r="510" fill="url(#glow)"/>
+<rect x="30" y="30" width="1140" height="570" rx="28" fill="none" stroke="#9296ff" stroke-opacity=".28" stroke-width="2"/>
+<path d="M80 460H1120" stroke="url(#line)" stroke-width="2"/>
+<image x="92" y="136" width="116" height="116" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfOF80NikiPgo8cGF0aCBkPSJNNzg0IDE4MkM4MTMuNDkyIDE4MiA4NDAuMDAyIDE5OS45ODUgODUwLjkwMiAyMjcuMzg5Qzg2MS44MDIgMjU0Ljc5MiA4NTQuODg3IDI4Ni4wNzEgODMzLjQ1MyAzMDYuMzI4TDY1MS40NTMgNDc4LjMyOEw1NTIuNTQ3IDM3My42NzJMNjAyLjk5IDMyNkgyNDBDMjAwLjIzNSAzMjYgMTY4IDI5My43NjUgMTY4IDI1NEMxNjggMjE0LjIzNSAyMDAuMjM1IDE4MiAyNDAgMTgySDc4NFoiIGZpbGw9IiM5Mjk2RkYiLz4KPHBhdGggZD0iTTQ3MS40NTIgNjUwLjMyOEw0MjEuMDA5IDY5OEg3ODMuOTk5QzgyMy43NjQgNjk4IDg1NS45OTkgNzMwLjIzNiA4NTUuOTk5IDc3MEM4NTUuOTk5IDgwOS43NjQgODIzLjc2NCA4NDIgNzgzLjk5OSA4NDJIMjM5Ljk5OUMyMTAuNTA4IDg0MiAxODMuOTk3IDgyNC4wMTUgMTczLjA5NyA3OTYuNjExQzE2Mi4xOTcgNzY5LjIwOCAxNjkuMTEyIDczNy45MjggMTkwLjU0NiA3MTcuNjcyTDM3Mi41NDYgNTQ1LjY3Mkw0NzEuNDUyIDY1MC4zMjhaIiBmaWxsPSIjOTI5NkZGIi8+CjxwYXRoIGQ9Ik01MTIgNTg0QzU1MS43NjUgNTg0IDU4NCA1NTEuNzY1IDU4NCA1MTJDNTg0IDQ3Mi4yMzUgNTUxLjc2NSA0NDAgNTEyIDQ0MEM0NzIuMjM1IDQ0MCA0NDAgNDcyLjIzNSA0NDAgNTEyQzQ0MCA1NTEuNzY1IDQ3Mi4yMzUgNTg0IDUxMiA1ODRaIiBmaWxsPSIjOTI5NkZGIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfOF80NiI+CjxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIyMDUiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="/>
+<text x="236" y="224" fill="#f7f7ff" font-family="Arial, sans-serif" font-size="76" font-weight="700">Zenuro</text>
+<text x="94" y="350" fill="#f7f7ff" font-family="Arial, sans-serif" font-size="39" font-weight="600">Machine learning in Rust, from tensor to server</text>
+<text x="96" y="410" fill="#c5c7dc" font-family="Arial, sans-serif" font-size="25">A modular framework for building, training, and serving models.</text>
+<rect x="94" y="500" width="520" height="52" rx="26" fill="#9296ff" fill-opacity=".13" stroke="#9296ff" stroke-opacity=".55"/>
+<text x="119" y="534" fill="#c8caff" font-family="Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.2">RUST  ·  TENSORS  ·  TRAINING  ·  INFERENCE</text>
+</svg>

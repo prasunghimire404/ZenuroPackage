@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.source
+next-env.d.ts
+*.tsbuildinfo
+content
+public/logo.svg
+public/icons
+app/icon.svg
+app/apple-icon.png

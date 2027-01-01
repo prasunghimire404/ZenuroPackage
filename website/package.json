@@ -1,0 +1,31 @@
+{
+  "name": "zenuro-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "bun scripts/sync.ts",
+    "dev": "bun run sync && bun --bun next dev",
+    "build": "bun run sync && bun --bun next build",
+    "preview": "bunx serve out"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "fumadocs-core": "17.0.9",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-ui": "17.0.9",
+    "lucide-react": "^0.544.0",
+    "next": "16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.2"
+  }
+}

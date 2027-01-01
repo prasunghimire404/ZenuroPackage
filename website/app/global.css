@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root { --color-fd-primary: #5055c9; --color-fd-primary-foreground: #ffffff; --brand: #9296ff; }
+.dark { --color-fd-primary: #9296ff; --color-fd-primary-foreground: #12123a; }
+
+/* Keep the navbar opaque and let the brand accent carry the color. */
+#nd-nav > nav {
+  background-color: var(--color-fd-background);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--color-fd-border));
+  color: var(--color-fd-foreground);
+  backdrop-filter: none;
+}
+#nd-nav > nav a:hover,
+#nd-nav > nav button:hover {
+  color: var(--color-fd-primary);
+}
+#nd-nav > nav > div:first-child {
+  padding-inline: 1.5rem;
+}
+#nd-nav > nav > div:first-child > ul {
+  padding-inline: 1rem 0;
+}
+
+/* Sidebar: icon headings, with a guide line beside each page */
+#nd-sidebar p { color: var(--color-fd-foreground); font-weight: 600; }
+#nd-sidebar a[data-active] {
+  margin-inline-start: 0.9rem;
+  padding-inline-start: 1rem !important;
+  border-inline-start: 1px solid var(--color-fd-border);
+  border-radius: 0;
+}
+#nd-sidebar a[data-active='true'] {
+  border-inline-start: 2px solid var(--color-fd-primary);
+  background: transparent;
+  font-weight: 600;
+}

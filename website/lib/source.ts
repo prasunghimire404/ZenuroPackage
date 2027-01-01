@@ -1,0 +1,6 @@
+import { loader } from 'fumadocs-core/source';
+import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+const docs = defineDocs({ dir: 'content/docs' });
+export const source = loader(docs.toFumadocsSource(), { baseUrl: '/docs', plugins: [lucideIconsPlugin()] });
