@@ -37,7 +37,7 @@ version = "1.0.0"
 edition = "2021"
 rust-version = "1.98.1"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/prasunghimire404/Zenuro"
+repository = "https://github.com/prasunghimire404/ZenuroPackage"
 description = "Zenuro: a modular, Rust-first machine learning framework."
 
 [workspace.dependencies]

@@ -34,7 +34,7 @@ Zenuro requires Rust **1.98.1** or newer. Until the first release is available o
 
 ```toml
 [dependencies]
-zenuro = { git = "https://github.com/prasunghimire404/Zenuro", branch = "main" }
+zenuro = { git = "https://github.com/prasunghimire404/ZenuroPackage", branch = "main" }
 ```
 
 Train the included XOR example from the workspace root:
