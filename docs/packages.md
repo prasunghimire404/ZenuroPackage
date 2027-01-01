@@ -16,19 +16,6 @@ Add a focused package instead:
 cargo add zenuro-tensor
 ```
 
-To install the command-line app, clone the source repository and install its binary. The CLI is included in the repository but is not a crates.io package:
-
-```sh
-git clone https://github.com/prasunghimire404/ZenuroPackage.git
-cd ZenuroPackage
-cargo install --path apps/zenuro-cli
-zenuro --help
-```
-
-## CLI
-
-The CLI supports training, evaluation, prediction, model registration, export, and serving. Use `zenuro --help` to see the available commands and options.
-
 ## Packages
 
 ### Umbrella

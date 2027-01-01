@@ -42,17 +42,6 @@ For a smaller dependency set, add only the crates your project needs. The [packa
 cargo add zenuro-tensor
 ```
 
-### Install the CLI
-
-The CLI is included in the source repository and is not a crates.io package. Clone the repository and install its binary:
-
-```sh
-git clone https://github.com/prasunghimire404/ZenuroPackage.git
-cd ZenuroPackage
-cargo install --path apps/zenuro-cli
-zenuro --help
-```
-
 ## Quick start
 
 Train the included XOR example from the workspace root:
