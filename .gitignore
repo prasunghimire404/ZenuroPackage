@@ -1,5 +1,7 @@
 # Optional local applications and end-to-end demos are kept outside the crate repository.
-/apps/
+/apps/*
+!/apps/zenuro-cli/
+!/apps/zenuro-cli/**
 /examples/
 
 # Cargo build output
