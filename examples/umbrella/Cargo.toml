@@ -1,0 +1,13 @@
+[package]
+name = "zenuro-umbrella-examples"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The files in src/bin are generated from ../packages by website/scripts/sync.ts
+[dependencies]
+zenuro = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[workspace]

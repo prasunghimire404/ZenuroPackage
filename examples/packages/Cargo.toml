@@ -1,0 +1,39 @@
+[package]
+name = "zenuro-package-examples"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Published crates only, without the `zenuro` umbrella crate
+[dependencies]
+zenuro-autograd = "1"
+zenuro-classic = "1"
+zenuro-core = "1"
+zenuro-data = "1"
+zenuro-dist = "1"
+zenuro-gpu = "1"
+zenuro-infer = "1"
+zenuro-io = "1"
+zenuro-loss = "1"
+zenuro-math = "1"
+zenuro-metrics = "1"
+zenuro-monitor = "1"
+zenuro-nlp = "1"
+zenuro-nn = "1"
+zenuro-optim = "1"
+zenuro-plot = "1"
+zenuro-preprocess = "1"
+zenuro-quant = "1"
+zenuro-registry = "1"
+zenuro-serve = "1"
+zenuro-stats = "1"
+zenuro-tensor = "1"
+zenuro-tokenizer = "1"
+zenuro-track = "1"
+zenuro-train = "1"
+zenuro-transformer = "1"
+zenuro-vision = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[workspace]
